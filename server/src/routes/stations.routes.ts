@@ -1,0 +1,9 @@
+import { Router } from "express";
+import { getNearbyStations, getStationsByCountryName } from "../controllers/station.controllers";
+
+const router=Router()
+
+router.route('/nearby').get(getNearbyStations)
+router.route('/country').get(getStationsByCountryName)
+
+export default router
