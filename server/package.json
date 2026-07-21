@@ -9,9 +9,11 @@
   "scripts": {
     "dev": "tsx --import dotenv/config --watch src/index.ts",
     "build": "tsc",
-    "start": "node --import dotenv/config dist/index.js"
+    "start": "node --import dotenv/config dist/index.js",
+    "seed": "tsx --import dotenv/config src/seed.ts"
   },
   "dependencies": {
+    "axios": "^1.18.1",
     "cors": "^2.8.6",
     "dotenv": "^17.4.2",
     "express": "^5.2.1",

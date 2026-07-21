@@ -4,15 +4,15 @@ import { getCountryCode } from "../helper/countryNameToCode"
 
 export const getNearbyStations = async (req: Request, res: Response) => {
     try {
-        const { lat, long, maxDistance = 500000 } = req.query
-        if (!lat || !long) {
+        const { lat, lng, maxDistance = 500000 } = req.query
+        if (!lat || !lng) {
             return res.status(401).json({
                 success: false,
                 message: "Coordinates of the location must required"
             })
         }
         const latitude = parseFloat(lat as string)
-        const longitude = parseFloat(long as string)
+        const longitude = parseFloat(lng as string)
         const radiusInMeters = parseInt(maxDistance as string, 10)
         if (isNaN(latitude) || isNaN(longitude)) {
             return res.status(402).json({
