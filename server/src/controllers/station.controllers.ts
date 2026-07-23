@@ -1,10 +1,12 @@
 import { Request, Response } from "express"
 import { IStation, Station } from "../models/station.models"
 import { getCountryCode } from "../helper/countryNameToCode"
+import { Server, Socket } from "socket.io"
+import { redis } from "../config/redis"
 
 export const getNearbyStations = async (req: Request, res: Response) => {
     try {
-        const { lat, lng, maxDistance = 500000 } = req.query
+        const { lat, lng, maxDistance = 500000, userId } = req.query
         if (!lat || !lng) {
             return res.status(401).json({
                 success: false,
@@ -37,11 +39,30 @@ export const getNearbyStations = async (req: Request, res: Response) => {
                 message: "No station found nearby"
             })
         }
+        let formattedStations;
+        if (userId && typeof userId === "string") {
+            const favStationIdKey = `user:favs:${userId}`;
+            const favoriteChecks = await Promise.all(
+                stations.map((station) =>
+                    redis.sismember(favStationIdKey, station._id.toString())
+                )
+            );
+            formattedStations = stations.map((station, index) => ({
+                ...station.toObject(),
+                isFavorite: favoriteChecks[index] === 1
+            }));
+        } else {
+            formattedStations = stations.map((station) => ({
+                ...station.toObject(),
+                isFavorite: false
+            }));
+        }
+
         return res.status(200).json({
             success: true,
-            count: stations.length,
-            data: stations
-        })
+            count: formattedStations.length,
+            data: formattedStations
+        });
     } catch (error) {
         if (error instanceof Error) {
             console.log("Error in fetching nearby stations : ", error.message)
@@ -55,14 +76,18 @@ export const getNearbyStations = async (req: Request, res: Response) => {
 
 export const getStationsByCountryName = async (req: Request, res: Response) => {
     try {
-        const { countryName, page = 1, limit = 20 } = req.query
-        if (!countryName) {
+        const rawCountryName = req.params.countryName as string
+        const { page = 1, limit = 20, userId } = req.query
+        if (!rawCountryName) {
             return res.status(401).json({
                 success: false,
                 message: "Country name is required"
             })
         }
-        const inputName = String(countryName)
+        const inputName = decodeURIComponent(rawCountryName)
+            .trim()
+            .toLowerCase()
+            .replace(/\s+/g, ' ');
         const countryCode = getCountryCode(inputName)
         if (!countryCode) {
             return res.status(402).json({
@@ -72,7 +97,7 @@ export const getStationsByCountryName = async (req: Request, res: Response) => {
         }
         const pageNum = parseInt(page as string, 10)
         const limitNum = parseInt(limit as string, 10)
-        const skip=(pageNum-1)*limitNum;
+        const skip = (pageNum - 1) * limitNum;
         const query = { countrycode: countryCode }
 
         const [stations, total] = await Promise.all([
@@ -83,11 +108,29 @@ export const getStationsByCountryName = async (req: Request, res: Response) => {
                 .lean(),
             Station.countDocuments(query)
         ])
+        let formattedStations;
+        if (userId && typeof userId === "string") {
+            const favStationIdKey = `user:favs:${userId}`;
+            const favoriteChecks = await Promise.all(
+                stations.map((station) =>
+                    redis.sismember(favStationIdKey, station._id.toString())
+                )
+            );
+            formattedStations = stations.map((station, index) => ({
+                ...station,
+                isFavorite: favoriteChecks[index] === 1
+            }));
+        } else {
+            formattedStations = stations.map((station) => ({
+                ...station,
+                isFavorite: false
+            }));
+        }
         res.status(200).json({
             success: true,
             country: inputName,
             resolvedCode: countryCode,
-            data: stations,
+            data: formattedStations,
             pagination: {
                 totalStations: total,
                 currentPage: pageNum,
@@ -96,12 +139,55 @@ export const getStationsByCountryName = async (req: Request, res: Response) => {
             }
         })
     } catch (error) {
-        if(error instanceof Error){
-            console.log("Error in fetching stations by country name : ",error.message)
+        if (error instanceof Error) {
+            console.log("Error in fetching stations by country name : ", error.message)
             return res.status(500).json({
-                success : false,
-                message : error.message
+                success: false,
+                message: error.message
             })
         }
     }
+}
+
+function broadcastRoomCount(io: Server, stationId: string) {
+    const room = io.sockets.adapter.rooms.get(stationId);
+    const count = room ? room.size : 0;
+    io.to(stationId).emit('listener_count_update', { count });
+}
+
+export const joinStation = (io: Server, socket: Socket) => {
+    socket.on('join_station', (data: { stationId: string }) => {
+        const { stationId } = data
+        const prevStationId = socket.data.currentStationId
+        if (prevStationId && prevStationId !== stationId) {
+            socket.leave(prevStationId)
+            broadcastRoomCount(io, prevStationId)
+        }
+        socket.data.currentStationId = stationId
+        socket.join(stationId)
+        broadcastRoomCount(io, stationId)
+    })
+}
+
+export const leaveStation = (io: Server, socket: Socket) => {
+    socket.on('leave_station', (data: { stationId: string }) => {
+        const { stationId } = data
+        if (stationId) {
+            socket.leave(stationId)
+            if (socket.data.currentStationId === stationId) {
+                socket.data.currentStationId = null
+            }
+            broadcastRoomCount(io, stationId)
+        }
+    })
+}
+
+export const onDisconnect = (io: Server, socket: Socket) => {
+    socket.on('disconnect', () => {
+        const currentStationId = socket.data.currentStationId;
+        if (currentStationId) {
+            broadcastRoomCount(io, currentStationId)
+        }
+        console.log(`Client disconnected: ${socket.id}`);
+    })
 }

@@ -3,6 +3,6 @@ import { getMessages } from "../controllers/messages.controllers";
 
 const router=Router()
 
-router.route('/messages/:stationId').get(getMessages)
+router.route('/:stationId').get(getMessages)
 
 export default router

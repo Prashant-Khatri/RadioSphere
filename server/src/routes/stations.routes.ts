@@ -4,6 +4,6 @@ import { getNearbyStations, getStationsByCountryName } from "../controllers/stat
 const router=Router()
 
 router.route('/nearby').get(getNearbyStations)
-router.route('/country').get(getStationsByCountryName)
+router.route('/country/:countryName').get(getStationsByCountryName)
 
 export default router

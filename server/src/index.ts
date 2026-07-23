@@ -5,7 +5,7 @@ import { dbConnect } from './config/db'
 import stationRoutes from './routes/stations.routes'
 import messagesRoutes from './routes/messages.routes'
 
-const FRONTEND_URL=process.env.FRONTEND_URL!
+const FRONTEND_URL='http://localhost:3000'
 const PORT=process.env.PORT!
 
 app.use(express.json())
