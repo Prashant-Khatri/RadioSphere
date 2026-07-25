@@ -7,9 +7,9 @@ const userId='123'
 
 export const addToHistory = async (req: Request, res: Response) => {
     try {
-        // const { userId, station } = req.body
-        const {station } = req.body
-        if (!userId || !station || !station._id) {
+        // const { userId }=getAuth(req) 
+        const {station} = req.params
+        if (!userId || !station) {
             return res.status(401).json({
                 success: false,
                 message: "UserId or Station is missing"
@@ -39,7 +39,7 @@ export const addToHistory = async (req: Request, res: Response) => {
 
 export const getUserHistory = async (req: Request, res: Response) => {
     try {
-        // const { userId } = req.params
+        // const { userId }=getAuth(req) 
         if (!userId) {
             return res.status(401).json({
                 success: false,
@@ -66,7 +66,7 @@ export const getUserHistory = async (req: Request, res: Response) => {
 
 export const clearHistory=async(req : Request,res : Response)=>{
     try {
-        // const { userId } = req.params
+        // const { userId }=getAuth(req) 
         if (!userId) {
             return res.status(401).json({
                 success: false,
