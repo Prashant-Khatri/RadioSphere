@@ -17,9 +17,9 @@ export const addToFavorite = async (req: Request, res: Response) => {
         const favStationIdKey = `user:favs:${userId}`
         const favFullStationKey = `user:full:favs:${userId}`
         await Favorite.findOneAndUpdate(
-            { userId, stationId: stationId },
-            { userId, stationId: stationId },
-            { upsert: true, new: true }
+            { userId, stationId },
+            { userId, stationId },
+            { upsert: true, returnDocument : 'after'}
         )
         const pipeline = redis.pipeline()
         pipeline.sadd(favStationIdKey, stationId.toString())

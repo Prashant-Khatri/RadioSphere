@@ -20,5 +20,5 @@ const favoriteSchema=new Schema<IFavorite>({
     }
 },{timestamps : true})
 
-favoriteSchema.index({ userId: 1, station: 1 }, { unique: true });
+favoriteSchema.index({ userId: 1, stationId: 1 }, { unique: true });
 export const Favorite=mongoose.model('Favorite',favoriteSchema)

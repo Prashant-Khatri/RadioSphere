@@ -3,7 +3,7 @@ import { addToHistory, clearHistory, getUserHistory } from "../controllers/histo
 
 const router=Router()
 
-router.route('/add').post(addToHistory)
+router.route('/add/:stationId').post(addToHistory)
 router.route('/all').get(getUserHistory)
 router.route('/clear').delete(clearHistory)
 
