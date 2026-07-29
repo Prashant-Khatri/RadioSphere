@@ -6,15 +6,17 @@ import stationRoutes from './routes/stations.routes'
 import messagesRoutes from './routes/messages.routes'
 import favoritesRoutes from './routes/favorites.routes'
 import historyRoutes from './routes/history.routes'
+import { clerkMiddleware } from '@clerk/express'
 
 const FRONTEND_URL='http://localhost:3000'
 const PORT=process.env.PORT!
 
 app.use(express.json())
+app.use(clerkMiddleware())
 app.use(cors({
     origin : [FRONTEND_URL],
     methods : ['GET','POST','DELETE'],
-    allowedHeaders: ['Content-Type', 'Authorization'], // 👈 CRITICAL: Allows Bearer tokens
+    allowedHeaders: ['Content-Type', 'Authorization'],
     credentials: true
 }))
 

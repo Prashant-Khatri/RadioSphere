@@ -16,17 +16,17 @@ export const getMessages = async (req: Request, res: Response) => {
             avatarUrl: msg.avatarUrl,
             message: msg.message,
             timestamp: msg.createdAt,
-            userId : msg.userId
+            userId: msg.userId
         }));
         return res.status(200).json({
-            success : true,
-            messages : formattedMessages
+            success: true,
+            messages: formattedMessages
         })
     } catch (error) {
-        console.log('Error in fetching messages : ',error)
+        console.log('Error in fetching messages : ', error)
         return res.status(500).json({
-            sucess : false,
-            message : "Couldn't fetch the messages"
+            sucess: false,
+            message: "Couldn't fetch the messages"
         })
     }
 }
@@ -34,12 +34,13 @@ export const getMessages = async (req: Request, res: Response) => {
 export const sendMessage = (io: Server, socket: Socket) => {
     socket.on('send_message', async (data: {
         stationId: string,
-        userName: string,
-        message: string,
-        avatarUrl: string;
-        userId: string
+        message: string
     }) => {
-        const { stationId, userName, message, avatarUrl, userId } = data
+        if (!socket.data.user) {
+            return socket.emit('auth_error', 'Sign in required to send messages.');
+        }
+        const {userId,name,avatar}=socket.data.user
+        const { stationId , message } = data
         console.log("I am inside socket controller send message listener (backend) : ", data)
         if (!stationId || !message.trim()) {
             return
@@ -48,8 +49,8 @@ export const sendMessage = (io: Server, socket: Socket) => {
             // 1. Save to MongoDB first
             const savedMessage = await Message.create({
                 stationId,
-                userName,
-                avatarUrl,
+                userName : name,
+                avatarUrl : avatar,
                 message: message.trim(),
                 userId,
             });
@@ -58,8 +59,8 @@ export const sendMessage = (io: Server, socket: Socket) => {
             const broadcastPayload = {
                 id: savedMessage._id.toString(), // Guaranteed unique!
                 stationId,
-                userName,
-                avatarUrl,
+                userName : name,
+                avatarUrl : avatar,
                 message: savedMessage.message,
                 userId,
                 timestamp: savedMessage.createdAt,

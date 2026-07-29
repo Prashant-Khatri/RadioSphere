@@ -3,12 +3,13 @@ import { IStation, Station } from "../models/station.models"
 import { getCountryCode } from "../helper/countryNameToCode"
 import { Server, Socket } from "socket.io"
 import { redis } from "../config/redis"
+import { getAuth } from "@clerk/express"
 
-const userId='124'
+// const userId='124'
 
 export const getNearbyStations = async (req: Request, res: Response) => {
     try {
-        //const {userId}=getAuth(req)
+        const {userId}=getAuth(req)
         const { lat, lng, maxDistance = 500000 } = req.query //query se userid hata diyo
         if (!lat || !lng) {
             return res.status(401).json({
@@ -80,8 +81,8 @@ export const getNearbyStations = async (req: Request, res: Response) => {
 export const getStationsByCountryName = async (req: Request, res: Response) => {
     try {
         const rawCountryName = req.params.countryName as string
-        //const {userId}=getAuth(req)
-        const { page = 1, limit = 20, userId } = req.query //query se userid hata diyo
+        const {userId}=getAuth(req)
+        const { page = 1, limit = 20 } = req.query //query se userid hata diyo
         if (!rawCountryName) {
             return res.status(401).json({
                 success: false,

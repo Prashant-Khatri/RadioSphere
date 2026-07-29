@@ -2,12 +2,11 @@ import { Request, Response } from "express"
 import { Favorite, IFavorite } from "../models/Favorite.models"
 import { redis } from "../config/redis"
 
-const userId = '124'
 
 export const addToFavorite = async (req: Request, res: Response) => {
     try {
-        // const { userId }=getAuth(req)
         const { stationId } = req.params
+        const userId=req.userId
         if (!userId || !stationId) {
             return res.status(400).json({
                 success: false,
@@ -42,7 +41,7 @@ export const addToFavorite = async (req: Request, res: Response) => {
 
 export const removeFromFavorite = async (req: Request, res: Response) => {
     try {
-        // const { userId }=getAuth(req)
+         const userId=req.userId
         const { stationId } = req.params
         if (!userId || !stationId) {
             return res.status(400).json({
@@ -74,7 +73,7 @@ export const removeFromFavorite = async (req: Request, res: Response) => {
 
 export const getFavorites = async (req: Request, res: Response) => {
     try {
-        // const { userId }=getAuth(req)
+         const userId=req.userId
         if (!userId) {
             return res.status(400).json({
                 success: false,
