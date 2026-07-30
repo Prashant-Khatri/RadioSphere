@@ -6,7 +6,7 @@ const MAX_HISTORY_ITEMS = 15
 
 export const addToHistory = async (req: Request, res: Response) => {
     try {
-         const userId=req.userId
+        const userId=req.userId
         const { stationId } = req.params
         if (!userId || !stationId) {
             return res.status(401).json({
