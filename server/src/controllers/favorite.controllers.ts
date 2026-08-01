@@ -117,12 +117,13 @@ export const syncStationsFav = async (req: Request, res: Response) => {
         const userId = req.userId
         const {stations} : {stations : IStation[]}=req.body
         if (!userId) {
-            return res.status(400).json({
+            return res.status(401).json({
                 success: false,
                 message: "UserId is missing"
             })
         }
         if (!stations || stations.length === 0) {
+            console.log("no station")
             return res.status(401).json({
                 success: false,
                 message: "No station found"

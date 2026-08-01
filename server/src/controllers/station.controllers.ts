@@ -10,6 +10,7 @@ import { getAuth } from "@clerk/express"
 export const getNearbyStations = async (req: Request, res: Response) => {
     try {
         const {userId}=getAuth(req)
+        console.log("user id is : ",userId)
         const { lat, lng, maxDistance = 500000 } = req.query //query se userid hata diyo
         if (!lat || !lng) {
             return res.status(401).json({
@@ -193,6 +194,7 @@ export const onDisconnect = (io: Server, socket: Socket) => {
         if (currentStationId) {
             broadcastRoomCount(io, currentStationId)
         }
+        io.emit('global_listener_count', { count: io.engine.clientsCount })
         console.log(`Client disconnected: ${socket.id}`);
     })
 }

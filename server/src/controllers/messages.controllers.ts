@@ -36,9 +36,12 @@ export const sendMessage = (io: Server, socket: Socket) => {
         stationId: string,
         message: string
     }) => {
+        console.log("I am inside send message backend")
         if (!socket.data.user) {
+            console.log("No auth inside socket")
             return socket.emit('auth_error', 'Sign in required to send messages.');
         }
+        console.log("Check 1 : ",socket.data.user)
         const {userId,name,avatar}=socket.data.user
         const { stationId , message } = data
         console.log("I am inside socket controller send message listener (backend) : ", data)
@@ -46,7 +49,6 @@ export const sendMessage = (io: Server, socket: Socket) => {
             return
         }
         try {
-            // 1. Save to MongoDB first
             const savedMessage = await Message.create({
                 stationId,
                 userName : name,
@@ -54,10 +56,8 @@ export const sendMessage = (io: Server, socket: Socket) => {
                 message: message.trim(),
                 userId,
             });
-
-            // 2. Broadcast with MongoDB's unique string _id
             const broadcastPayload = {
-                id: savedMessage._id.toString(), // Guaranteed unique!
+                id: savedMessage._id.toString(),
                 stationId,
                 userName : name,
                 avatarUrl : avatar,
@@ -65,6 +65,7 @@ export const sendMessage = (io: Server, socket: Socket) => {
                 userId,
                 timestamp: savedMessage.createdAt,
             };
+            console.log("Brodcast msg : ",broadcastPayload)
 
             io.to(stationId).emit('feed_message', broadcastPayload);
         } catch (error) {
