@@ -3,8 +3,9 @@
 import { AuthenticateWithRedirectCallback } from '@clerk/nextjs'
 import { useSearchParams } from 'next/navigation'
 import Link from 'next/link'
+import { Suspense } from 'react'
 
-export default function SSOCallbackPage() {
+function SSOCallbackContent() {
   const searchParams = useSearchParams()
 
   const error = searchParams.get('error')
@@ -45,5 +46,20 @@ export default function SSOCallbackPage() {
         <p className="text-sm text-gray-400">Completing sign in...</p>
       </div>
     </div>
+  )
+}
+
+export default function SSOCallbackPage() {
+  return (
+    <Suspense
+      fallback={
+        <div className="min-h-screen flex flex-col items-center justify-center bg-gray-950 text-white gap-4">
+          <div className="w-8 h-8 border-2 border-blue-500 border-t-transparent rounded-full animate-spin" />
+          <p className="text-sm text-gray-400">Completing sign in...</p>
+        </div>
+      }
+    >
+      <SSOCallbackContent />
+    </Suspense>
   )
 }
