@@ -5,13 +5,11 @@ import { Server, Socket } from "socket.io"
 import { redis } from "../config/redis"
 import { getAuth } from "@clerk/express"
 
-// const userId='124'
 
 export const getNearbyStations = async (req: Request, res: Response) => {
     try {
         const {userId}=getAuth(req)
-        console.log("user id is : ",userId)
-        const { lat, lng, maxDistance = 500000 } = req.query //query se userid hata diyo
+        const { lat, lng, maxDistance = 500000 } = req.query
         if (!lat || !lng) {
             return res.status(401).json({
                 success: false,

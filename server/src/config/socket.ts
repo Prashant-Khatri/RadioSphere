@@ -1,11 +1,11 @@
-import express, { NextFunction } from 'express'
+import express from 'express'
 import { createServer } from 'node:http'
 import { Server, Socket } from 'socket.io'
 import { joinStation, leaveStation, onDisconnect } from '../controllers/station.controllers'
 import { sendMessage } from '../controllers/messages.controllers'
 import { createClerkClient, verifyToken } from '@clerk/express'
 
-const FRONTEND_URL = 'http://localhost:3000'
+const FRONTEND_URL = process.env.FRONTEND_URL!
 
 const app = express()
 const server = createServer(app)
@@ -28,8 +28,6 @@ io.use(async (socket: Socket, next) => {
     const rawToken = socket.handshake.auth?.token;
     const token = rawToken?.replace('Bearer ', '');
 
-    console.log("--> Backend middleware rawToken received:", rawToken ? "EXISTS" : "MISSING");
-
     if (!token) {
       socket.data.user = null;
       return next();
@@ -51,11 +49,8 @@ io.use(async (socket: Socket, next) => {
       name: displayName,
       avatar: user.imageUrl
     };
-
-    console.log("--> Auth SUCCESS for user:", socket.data.user.name);
     next();
   } catch (err) {
-    console.error("--> Token verification FAILED inside middleware:", err);
     socket.data.user = null;
     next();
   }

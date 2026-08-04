@@ -1,5 +1,5 @@
 import { Request, Response } from "express"
-import { Favorite, IFavorite } from "../models/Favorite.models"
+import { Favorite  } from "../models/Favorite.models"
 import { redis } from "../config/redis"
 import { IStation } from "../models/station.models"
 
@@ -90,12 +90,10 @@ export const getFavorites = async (req: Request, res: Response) => {
             })
         }
         const dbFavorites = await Favorite.find({ userId }).populate("stationId").lean();
-        console.log("DB fav is : ", dbFavorites)
         const stations = dbFavorites.map((fav) => ({ ...fav.stationId, isFavorite: true }));
         if (stations.length > 0) {
             await redis.set(favFullStationKey, JSON.stringify(stations), "EX", 3600);
         }
-        console.log('Stations are : ', stations)
 
         return res.status(200).json({
             success: true,
@@ -123,7 +121,6 @@ export const syncStationsFav = async (req: Request, res: Response) => {
             })
         }
         if (!stations || stations.length === 0) {
-            console.log("no station")
             return res.status(401).json({
                 success: false,
                 message: "No station found"

@@ -36,15 +36,11 @@ export const sendMessage = (io: Server, socket: Socket) => {
         stationId: string,
         message: string
     }) => {
-        console.log("I am inside send message backend")
         if (!socket.data.user) {
-            console.log("No auth inside socket")
             return socket.emit('auth_error', 'Sign in required to send messages.');
         }
-        console.log("Check 1 : ",socket.data.user)
         const {userId,name,avatar}=socket.data.user
         const { stationId , message } = data
-        console.log("I am inside socket controller send message listener (backend) : ", data)
         if (!stationId || !message.trim()) {
             return
         }
@@ -65,7 +61,6 @@ export const sendMessage = (io: Server, socket: Socket) => {
                 userId,
                 timestamp: savedMessage.createdAt,
             };
-            console.log("Brodcast msg : ",broadcastPayload)
 
             io.to(stationId).emit('feed_message', broadcastPayload);
         } catch (error) {
