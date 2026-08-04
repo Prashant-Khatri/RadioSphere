@@ -1,7 +1,7 @@
 import { Request, Response } from "express"
-import { Favorite  } from "../models/Favorite.models"
 import { redis } from "../config/redis"
 import { IStation } from "../models/station.models"
+import { Favorite, IFavorite } from "../models/Favorite.models"
 
 
 export const addToFavorite = async (req: Request, res: Response) => {
@@ -90,7 +90,7 @@ export const getFavorites = async (req: Request, res: Response) => {
             })
         }
         const dbFavorites = await Favorite.find({ userId }).populate("stationId").lean();
-        const stations = dbFavorites.map((fav) => ({ ...fav.stationId, isFavorite: true }));
+        const stations = dbFavorites.map((fav : Partial<IFavorite>) => ({ ...fav.stationId, isFavorite: true }));
         if (stations.length > 0) {
             await redis.set(favFullStationKey, JSON.stringify(stations), "EX", 3600);
         }
