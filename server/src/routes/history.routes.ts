@@ -1,6 +1,6 @@
 import { Router } from "express";
-import { addToHistory, clearHistory, getUserHistory } from "../controllers/history.controllers";
-import { auth } from "../middleware";
+import { addToHistory, clearHistory, getUserHistory } from "../controllers/history.controllers.js";
+import { auth } from "../middleware.js";
 
 const router=Router()
 

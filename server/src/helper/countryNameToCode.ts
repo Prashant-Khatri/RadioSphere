@@ -1,4 +1,4 @@
-import { COUNTRY_MAP } from "../constants/countries";
+import { COUNTRY_MAP } from "../constants/countries.js";
 
 export const getCountryCode = (input: string): string | null => {
   const cleanInput = input.trim().toLowerCase()

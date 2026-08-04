@@ -1,8 +1,8 @@
 import express from 'express'
 import { createServer } from 'node:http'
 import { Server, Socket } from 'socket.io'
-import { joinStation, leaveStation, onDisconnect } from '../controllers/station.controllers'
-import { sendMessage } from '../controllers/messages.controllers'
+import { joinStation, leaveStation, onDisconnect } from '../controllers/station.controllers.js'
+import { sendMessage } from '../controllers/messages.controllers.js'
 import { createClerkClient, verifyToken } from '@clerk/express'
 
 const FRONTEND_URL = process.env.FRONTEND_URL!

@@ -1,6 +1,6 @@
 import { Router } from "express";
-import { addToFavorite, getFavorites, removeFromFavorite, syncStationsFav } from "../controllers/favorite.controllers";
-import { auth } from "../middleware";
+import { addToFavorite, getFavorites, removeFromFavorite, syncStationsFav } from "../controllers/favorite.controllers.js";
+import { auth } from "../middleware.js";
 
 const router=Router()
 

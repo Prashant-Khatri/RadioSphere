@@ -1,11 +1,11 @@
 import express from 'express'
-import { app, server } from "./config/socket"
+import { app, server } from "./config/socket.js"
 import cors from 'cors'
-import { dbConnect } from './config/db'
-import stationRoutes from './routes/stations.routes'
-import messagesRoutes from './routes/messages.routes'
-import favoritesRoutes from './routes/favorites.routes'
-import historyRoutes from './routes/history.routes'
+import { dbConnect } from './config/db.js'
+import stationRoutes from './routes/stations.routes.js'
+import messagesRoutes from './routes/messages.routes.js'
+import favoritesRoutes from './routes/favorites.routes.js'
+import historyRoutes from './routes/history.routes.js'
 import { clerkMiddleware } from '@clerk/express'
 
 const FRONTEND_URL=process.env.FRONTEND_URL!

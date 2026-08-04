@@ -1,5 +1,5 @@
 import { Request, Response } from "express"
-import { Message } from "../models/Message.models";
+import { Message } from "../models/Message.models.js";
 import { Server, Socket } from "socket.io";
 
 export const getMessages = async (req: Request, res: Response) => {

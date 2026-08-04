@@ -1,7 +1,7 @@
 import { Request, Response } from "express"
-import { redis } from "../config/redis"
-import { IStation } from "../models/station.models"
-import { Favorite, IFavorite } from "../models/Favorite.models"
+import { redis } from "../config/redis.js"
+import { IStation } from "../models/station.models.js"
+import { Favorite, IFavorite } from "../models/Favorite.models.js"
 
 
 export const addToFavorite = async (req: Request, res: Response) => {

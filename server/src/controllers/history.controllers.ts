@@ -1,6 +1,6 @@
 import { Request, Response } from "express";
-import { redis } from "../config/redis";
-import { IStation, Station } from "../models/station.models";
+import { redis } from "../config/redis.js";
+import { IStation, Station } from "../models/station.models.js";
 
 const MAX_HISTORY_ITEMS = 15
 

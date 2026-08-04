@@ -1,5 +1,5 @@
 import { Router } from "express";
-import { getNearbyStations, getStationsByCountryName } from "../controllers/station.controllers";
+import { getNearbyStations, getStationsByCountryName } from "../controllers/station.controllers.js";
 
 const router=Router()
 

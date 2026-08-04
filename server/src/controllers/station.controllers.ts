@@ -1,8 +1,8 @@
 import { Request, Response } from "express"
-import { IStation, Station } from "../models/station.models"
-import { getCountryCode } from "../helper/countryNameToCode"
+import { IStation, Station } from "../models/station.models.js"
+import { getCountryCode } from "../helper/countryNameToCode.js"
 import { Server, Socket } from "socket.io"
-import { redis } from "../config/redis"
+import { redis } from "../config/redis.js"
 import { getAuth } from "@clerk/express"
 
 
