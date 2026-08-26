@@ -25,7 +25,9 @@ app.use('/api/v1/stations',stationRoutes)
 app.use('/api/v1/messages',messagesRoutes)
 app.use('/api/v1/favorites',favoritesRoutes)
 app.use('/api/v1/history',historyRoutes)
-
+app.get('/health', (req, res) => {
+  res.status(200).send('OK')
+})
 server.listen(PORT,()=>{
     console.log(`Server listening at PORT : ${PORT}`)
     dbConnect()
