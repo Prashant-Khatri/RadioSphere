@@ -6,8 +6,9 @@ import { useEffect, useRef } from "react";
 import ChatInputBar from "./ChatInputBar";
 
 function ChatFeed() {
-  const { currentStation } = usePlayerStore();
-  const { messages, listenerCount } = useChatStore();
+  const currentStation = usePlayerStore((state) => state.currentStation)
+  const messages = useChatStore((state) => state.messages)
+  const listenerCount = useChatStore((state) => state.listenerCount)
 
   const chatContainerRef = useRef<HTMLDivElement>(null);
   useEffect(() => {

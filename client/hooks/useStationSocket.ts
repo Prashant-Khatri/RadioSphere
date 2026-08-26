@@ -4,7 +4,10 @@ import axios from "axios"
 import { useEffect } from "react"
 
 export const useStationSocket = (stationId: string | null) => {
-    const { setMessages, setIsChatLoading, addMessage, setListenerCount } = useChatStore()
+    const setMessages = useChatStore((state) => state.setMessages)
+    const setIsChatLoading = useChatStore((state) => state.setIsChatLoading)
+    const addMessage = useChatStore((state) => state.addMessage)
+    const setListenerCount = useChatStore((state) => state.setListenerCount)
     useEffect(() => {
         if (!stationId) return;
         if (!socket.connected) {
@@ -13,7 +16,7 @@ export const useStationSocket = (stationId: string | null) => {
         const fetchChatHistory = async () => {
             setIsChatLoading(true);
             try {
-                const BACKEND_URL ="http://localhost:5000";
+                const BACKEND_URL = "http://localhost:5000";
                 const res = await axios.get(`${BACKEND_URL}/api/v1/messages/${stationId}`);
                 setMessages(res.data.messages || []);
             } catch (error) {

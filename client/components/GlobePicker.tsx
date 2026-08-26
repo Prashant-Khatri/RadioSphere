@@ -6,7 +6,7 @@ import { usePlayerStore } from "@/store/usePlayerStore";
 import { useAuth } from "@clerk/nextjs";
 import dynamic from "next/dynamic";
 
-const Globe=dynamic(() => import("react-globe.gl"), { ssr: false })
+const Globe = dynamic(() => import("react-globe.gl"), { ssr: false })
 
 export interface IStation {
     _id: string;
@@ -27,12 +27,10 @@ export interface IStation {
 
 function GlobePicker() {
     const globeRef = useRef<any>(null);
-    const {
-        onLocationSelect,
-        pinPoints
-    } = useGlobeStore()
-    const { currentStation } = usePlayerStore()
-    const {getToken}=useAuth()
+    const onLocationSelect = useGlobeStore((state) => state.onLocationSelect)
+    const pinPoints = useGlobeStore((state) => state.pinPoints)
+    const currentStation = usePlayerStore((state) => state.currentStation)
+    const { getToken } = useAuth()
     useEffect(() => {
         if (!currentStation || !globeRef.current) return;
         const lat = currentStation.location.coordinates[1];
@@ -46,7 +44,7 @@ function GlobePicker() {
         if (globeRef.current) {
             globeRef.current.pointOfView({ lat, lng, altitude: 1.8 }, 1000);
         }
-        const token=await getToken()
+        const token = await getToken()
         onLocationSelect(lat, lng, token)
     }
     return (

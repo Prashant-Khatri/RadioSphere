@@ -3,17 +3,15 @@ import { usePlayerStore } from "@/store/usePlayerStore"
 import { Loader2, Pause, Play, Volume2, VolumeX } from "lucide-react"
 
 function AudioPlayer() {
-    const {
-        currentStation,
-        isPlaying,
-        isLoading,
-        error,
-        isMuted,
-        setVolume,
-        toggleMute,
-        togglePlay,
-        volume
-    } = usePlayerStore()
+    const currentStation = usePlayerStore((state) => state.currentStation)
+    const isPlaying = usePlayerStore((state) => state.isPlaying)
+    const isLoading = usePlayerStore((state) => state.isLoading)
+    const error = usePlayerStore((state) => state.error)
+    const isMuted = usePlayerStore((state) => state.isMuted)
+    const volume = usePlayerStore((state) => state.volume)
+    const setVolume = usePlayerStore((state) => state.setVolume)
+    const toggleMute = usePlayerStore((state) => state.toggleMute)
+    const togglePlay = usePlayerStore((state) => state.togglePlay)
     if (!currentStation) return
     return (
         <div className="fixed bottom-0 left-0 right-0 z-50 bg-slate-950/90 backdrop-blur-md border-t border-slate-800/80 text-white px-3 py-2 sm:px-6 flex items-center justify-between shadow-2xl h-14">

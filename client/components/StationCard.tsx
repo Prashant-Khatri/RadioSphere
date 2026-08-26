@@ -11,11 +11,12 @@ export function StationCard({ station }: { station: IStation }) {
     const playStation = usePlayerStore((state) => state.playStation)
     const currentStation = usePlayerStore((state) => state.currentStation)
     const isPlaying = usePlayerStore((state) => state.isPlaying)
-    const { removeFromFavorite, addToFavorite, addToHistory } = useGlobeStore()
-
+    const removeFromFavorite = useGlobeStore((state) => state.removeFromFavorite)
+    const addToFavorite = useGlobeStore((state) => state.addToFavorite)
+    const addToHistory = useGlobeStore((state) => state.addToHistory)
+    const runAfterAuth = useAuthModalStore((state) => state.runAfterAuth)
     const isCurrent = currentStation?._id === station._id
     const { isSignedIn, getToken } = useAuth()
-    const { runAfterAuth } = useAuthModalStore()
     const [imgError, setImgError] = useState<boolean>(false);
     const handleAddRemFav = async () => {
         const token = await getToken()
@@ -44,26 +45,24 @@ export function StationCard({ station }: { station: IStation }) {
                     handlePlay();
                 }
             }}
-            className={`group relative flex items-center justify-between p-2 rounded-lg border transition-all duration-200 cursor-pointer select-none gap-2 ${
-                isCurrent
+            className={`group relative flex items-center justify-between p-2 rounded-lg border transition-all duration-200 cursor-pointer select-none gap-2 ${isCurrent
                     ? "bg-sky-950/70 border-sky-500/80 text-sky-400 shadow-xs shadow-sky-500/10"
                     : "bg-slate-900/60 border-slate-800/80 hover:bg-slate-800/80 hover:border-slate-700 text-slate-200"
-            }`}
+                }`}
         >
             <div className="flex items-center gap-2.5 min-w-0 flex-1">
                 <div
-                    className={`relative flex items-center justify-center w-8 h-8 rounded-md shrink-0 overflow-hidden border transition-transform duration-200 group-hover:scale-105 ${
-                        isCurrent
+                    className={`relative flex items-center justify-center w-8 h-8 rounded-md shrink-0 overflow-hidden border transition-transform duration-200 group-hover:scale-105 ${isCurrent
                             ? "bg-sky-900/40 border-sky-500/50 text-sky-400"
                             : "bg-slate-800/80 border-slate-700/60 text-slate-400"
-                    }`}
+                        }`}
                 >
                     {station.favicon && !imgError ? (
                         <img
                             src={station.favicon}
                             alt={`${station.name} logo`}
                             className="w-full h-full object-cover"
-                            onError={(e) =>{
+                            onError={(e) => {
                                 setImgError(true)
                                 e.currentTarget.style.display = 'none'
                             }}
@@ -85,9 +84,8 @@ export function StationCard({ station }: { station: IStation }) {
 
                 <div className="min-w-0 flex-1">
                     <p
-                        className={`font-semibold text-xs truncate transition-colors leading-tight ${
-                            isCurrent ? "text-sky-300" : "text-slate-100 group-hover:text-sky-400"
-                        }`}
+                        className={`font-semibold text-xs truncate transition-colors leading-tight ${isCurrent ? "text-sky-300" : "text-slate-100 group-hover:text-sky-400"
+                            }`}
                     >
                         {station.name}
                     </p>
@@ -103,8 +101,8 @@ export function StationCard({ station }: { station: IStation }) {
                 </div>
             </div>
 
-            <div 
-                className="flex items-center gap-1 shrink-0 z-10" 
+            <div
+                className="flex items-center gap-1 shrink-0 z-10"
                 onClick={(e) => e.stopPropagation()}
                 onKeyDown={(e) => e.stopPropagation()}
             >
@@ -112,11 +110,10 @@ export function StationCard({ station }: { station: IStation }) {
                     type="button"
                     onClick={handlePlay}
                     aria-label={isCurrent && isPlaying ? `Pause ${station.name}` : `Play ${station.name}`}
-                    className={`flex items-center justify-center w-7 h-7 rounded-md transition-all active:scale-95 ${
-                        isCurrent
+                    className={`flex items-center justify-center w-7 h-7 rounded-md transition-all active:scale-95 ${isCurrent
                             ? "bg-sky-500 text-slate-950 font-bold shadow-xs shadow-sky-400/30"
                             : "bg-slate-800/90 text-slate-300 hover:bg-sky-500/20 hover:text-sky-400"
-                    }`}
+                        }`}
                 >
                     {isCurrent && isPlaying ? (
                         <Pause size={12} className="fill-current" />
@@ -130,11 +127,10 @@ export function StationCard({ station }: { station: IStation }) {
                     onClick={() => runAfterAuth(isSignedIn, handleAddRemFav)}
                     aria-label={station.isFavorite ? "Remove from favorites" : "Add to favorites"}
                     title={station.isFavorite ? "Remove from favorites" : "Add to favorites"}
-                    className={`flex items-center justify-center px-1.5 py-1 h-7 text-[10px] font-semibold rounded-md border transition-all active:scale-95 ${
-                        station.isFavorite
+                    className={`flex items-center justify-center px-1.5 py-1 h-7 text-[10px] font-semibold rounded-md border transition-all active:scale-95 ${station.isFavorite
                             ? "bg-rose-500/10 border-rose-500/40 text-rose-400 hover:bg-rose-500/20"
                             : "bg-slate-800/60 border-slate-700/60 text-slate-400 hover:text-slate-200 hover:bg-slate-700/80"
-                    }`}
+                        }`}
                 >
                     <Heart
                         size={12}

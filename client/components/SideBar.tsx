@@ -6,9 +6,14 @@ import { useAuth } from "@clerk/nextjs";
 import { useAuthModalStore } from "@/store/useAuthModalStore";
 
 function SideBar() {
-    const { stations, pagination, isHistoryFetched, currentCountry, clearHistory, isStationsLoading } = useGlobeStore()
+    const stations = useGlobeStore((state) => state.stations)
+    const pagination = useGlobeStore((state) => state.pagination)
+    const isHistoryFetched = useGlobeStore((state) => state.isHistoryFetched)
+    const currentCountry = useGlobeStore((state) => state.currentCountry)
+    const clearHistory = useGlobeStore((state) => state.clearHistory)
+    const isStationsLoading = useGlobeStore((state) => state.isStationsLoading)
+    const runAfterAuth = useAuthModalStore((state) => state.runAfterAuth)
     const { getToken, isSignedIn } = useAuth()
-    const { runAfterAuth } = useAuthModalStore()
     const handleClearHistory = async () => {
         const token = await getToken()
         clearHistory(token)

@@ -15,7 +15,7 @@ function SignUpForm() {
     const [pendingVerification, setPendingVerification] = useState<boolean>(false);
     const [oauthLoader, setOauthLoader] = useState<boolean>(false)
     const [submitLoader, setSubmitLoader] = useState<boolean>(false)
-    const { closeAuthModal } = useAuthModalStore();
+    const closeAuthModal = useAuthModalStore((state) => state.closeAuthModal)
 
     const handleSubmit = async (e: React.FormEvent<HTMLFormElement>) => {
         e.preventDefault();

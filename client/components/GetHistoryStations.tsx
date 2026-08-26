@@ -3,9 +3,9 @@ import { useGlobeStore } from "@/store/useGlobeStore";
 import { useAuth } from "@clerk/nextjs";
 
 function GetHistoryStations() {
-    const { getUserHistory } = useGlobeStore()
+    const getUserHistory = useGlobeStore((state) => state.getUserHistory)
+    const runAfterAuth = useAuthModalStore((state) => state.runAfterAuth)
     const { isSignedIn, getToken } = useAuth()
-    const { runAfterAuth } = useAuthModalStore()
     const handleClick = async () => {
         const token = await getToken()
         getUserHistory(token)

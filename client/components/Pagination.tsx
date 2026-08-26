@@ -2,12 +2,13 @@ import { useGlobeStore } from "@/store/useGlobeStore";
 import { useAuth } from "@clerk/nextjs";
 
 function Pagination() {
-    const { pagination, handlePagination } = useGlobeStore()
-    const {getToken}=useAuth()
+    const pagination = useGlobeStore((state) => state.pagination)
+    const handlePagination = useGlobeStore((state) => state.handlePagination)
+    const { getToken } = useAuth()
     if (!pagination) return
-    const paginationHandler=async(page : number)=>{
-        const token=await getToken()
-        handlePagination(page,token)
+    const paginationHandler = async (page: number) => {
+        const token = await getToken()
+        handlePagination(page, token)
     }
     return (
         <div className="flex items-center justify-center gap-3 py-4">

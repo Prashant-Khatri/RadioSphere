@@ -3,8 +3,8 @@ import { useGlobeStore } from "@/store/useGlobeStore";
 import { useAuth } from "@clerk/nextjs";
 
 function GetFavoriteStations() {
-    const { getUserFavorites } = useGlobeStore()
-    const { runAfterAuth } = useAuthModalStore()
+    const getUserFavorites = useGlobeStore((state) => state.getUserFavorites)
+    const runAfterAuth = useAuthModalStore((state) => state.runAfterAuth)
     const { isSignedIn, getToken } = useAuth()
     const handleGetFavs = async () => {
         const token = await getToken()

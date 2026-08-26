@@ -5,14 +5,12 @@ import toast from "react-hot-toast"
 
 function AudioPlayerProvider() {
     const audioRef = useRef<HTMLAudioElement | null>(null)
-    const {
-        currentStation,
-        isPlaying,
-        isMuted,
-        setIsLoading,
-        volume,
-        setError
-    } = usePlayerStore()
+    const currentStation = usePlayerStore((state) => state.currentStation)
+    const isPlaying = usePlayerStore((state) => state.isPlaying)
+    const isMuted = usePlayerStore((state) => state.isMuted)
+    const volume = usePlayerStore((state) => state.volume)
+    const setIsLoading = usePlayerStore((state) => state.setIsLoading)
+    const setError = usePlayerStore((state) => state.setError)
     useEffect(() => {
         const audio = audioRef.current
         if (!audio) return

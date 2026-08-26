@@ -9,7 +9,7 @@ import CountrySearchBar from "./CountrySearchBar";
 
 function Navbar() {
   const { isSignedIn } = useAuth()
-  const { openAuthModal } = useAuthModalStore()
+  const openAuthModal = useAuthModalStore((state) => state.openAuthModal)
   return (
     <header className="sticky top-0 z-50 w-full border-b border-slate-800/80 bg-slate-950/80 backdrop-blur-md">
       <div className="max-w-7xl mx-auto px-3 sm:px-6 h-13 flex items-center justify-between gap-2 sm:gap-4">

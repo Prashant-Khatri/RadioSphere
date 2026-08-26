@@ -10,7 +10,7 @@ function SignInForm() {
     const { signIn } = useSignIn()
     const [identifier, setIdentifier] = useState<string>('');
     const [password, setPassword] = useState<string>('');
-    const { closeAuthModal } = useAuthModalStore()
+    const closeAuthModal = useAuthModalStore((state) => state.closeAuthModal)
     const [oauthLoader, setOauthLoader] = useState<boolean>(false)
     const [submitLoader, setSubmitLoader] = useState<boolean>(false)
     const handleGoogleAuth = async () => {

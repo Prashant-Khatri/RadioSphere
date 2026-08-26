@@ -5,7 +5,8 @@ import { useAuth, useUser } from "@clerk/nextjs"
 import { useEffect, useRef } from "react"
 
 function AuthStateHandler() {
-    const { syncFavAfterLogin, syncAfterLogout } = useGlobeStore()
+    const syncFavAfterLogin = useGlobeStore((state) => state.syncFavAfterLogin)
+    const syncAfterLogout = useGlobeStore((state) => state.syncAfterLogout)
     const prevIsSignedIn = useRef<boolean | undefined>(undefined)
     const { isSignedIn, isLoaded } = useUser()
     const { getToken } = useAuth()

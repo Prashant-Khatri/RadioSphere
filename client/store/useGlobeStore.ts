@@ -1,6 +1,6 @@
 import { IStation } from "@/components/GlobePicker";
 import { createApiClient } from "@/lib/apiClient";
-import axios, { AxiosError } from "axios";
+import { AxiosError } from "axios";
 import toast from "react-hot-toast";
 import { create } from "zustand";
 import { usePlayerStore } from "./usePlayerStore";

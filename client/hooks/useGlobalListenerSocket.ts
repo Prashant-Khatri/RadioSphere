@@ -3,7 +3,7 @@ import { useGlobalListenerCountStore } from "@/store/useGlobalListenerCountStore
 import { useEffect } from "react"
 
 export const useGlobalListenerCountSocket = () => {
-    const { setGlobalListenerCount } = useGlobalListenerCountStore()
+    const setGlobalListenerCount = useGlobalListenerCountStore((state) => state.setGlobalListenerCount)
     useEffect(() => {
         if (!socket.connected) {
             socket.connect();

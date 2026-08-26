@@ -8,9 +8,17 @@ import Navbar from "@/components/Navbar";
 import { MessageSquare, Radio, X } from "lucide-react";
 
 export default function Home() {
-  const { stations,isMobileChatOpen,isMobileSidebarOpen,isChatMinimized,setIsMobileChatOpen,setIsMobileSidebarOpen,setIsChatMinimized} = useGlobeStore();
-  const { currentStation, isLoading, error } = usePlayerStore();
-  const isChatVisible = Boolean(currentStation && !isLoading && !error);
+  const stations = useGlobeStore((state) => state.stations)
+  const isMobileChatOpen = useGlobeStore((state) => state.isMobileChatOpen)
+  const isMobileSidebarOpen = useGlobeStore((state) => state.isMobileSidebarOpen)
+  const isChatMinimized = useGlobeStore((state) => state.isChatMinimized)
+  const setIsMobileChatOpen = useGlobeStore((state) => state.setIsMobileChatOpen)
+  const setIsMobileSidebarOpen = useGlobeStore((state) => state.setIsMobileSidebarOpen)
+  const setIsChatMinimized = useGlobeStore((state) => state.setIsChatMinimized)
+  const currentStation = usePlayerStore((state) => state.currentStation)
+  const isLoading = usePlayerStore((state) => state.isLoading)
+  const error = usePlayerStore((state) => state.error)
+  const isChatVisible = Boolean(currentStation && !isLoading && !error)
   return (
     <main className="h-screen w-full bg-slate-950 text-slate-100 flex flex-col overflow-hidden relative">
       <header className="flex-shrink-0 z-20">
@@ -24,14 +32,14 @@ export default function Home() {
               {isChatVisible && (
                 <div
                   className={`hidden lg:flex flex-col absolute left-4 top-4 z-20 bg-slate-950/90 backdrop-blur-md border border-slate-800/80 rounded-2xl overflow-hidden shadow-2xl transition-all duration-300 ease-in-out ${isChatMinimized
-                      ? "w-11 h-11 border-none bg-transparent shadow-none"
-                      : "w-[340px] h-[460px] max-h-[calc(100vh-180px)]"
+                    ? "w-11 h-11 border-none bg-transparent shadow-none"
+                    : "w-[340px] h-[460px] max-h-[calc(100vh-180px)]"
                     }`}
                 >
                   <div
                     className={`flex items-center justify-between shrink-0 ${isChatMinimized
-                        ? "p-0 bg-transparent border-none"
-                        : "px-3.5 py-2.5 bg-slate-950/90 border-b border-slate-800/80"
+                      ? "p-0 bg-transparent border-none"
+                      : "px-3.5 py-2.5 bg-slate-950/90 border-b border-slate-800/80"
                       }`}
                   >
                     {!isChatMinimized && (
@@ -43,8 +51,8 @@ export default function Home() {
                     <button
                       onClick={() => setIsChatMinimized(!isChatMinimized)}
                       className={`pointer-events-auto transition-all active:scale-95 flex items-center justify-center ${isChatMinimized
-                          ? "w-11 h-11 bg-sky-500 hover:bg-sky-400 text-slate-950 rounded-xl shadow-2xl"
-                          : "p-1 rounded-lg text-slate-400 hover:text-white hover:bg-slate-800"
+                        ? "w-11 h-11 bg-sky-500 hover:bg-sky-400 text-slate-950 rounded-xl shadow-2xl"
+                        : "p-1 rounded-lg text-slate-400 hover:text-white hover:bg-slate-800"
                         }`}
                       title={isChatMinimized ? "Expand Chat" : "Minimize Chat"}
                     >

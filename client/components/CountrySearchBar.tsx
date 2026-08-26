@@ -11,7 +11,7 @@ export default function CountrySearchBar() {
   const [suggestions, setSuggestions] = useState<string[]>([]);
   const [isOpen, setIsOpen] = useState<boolean>(false);
 
-  const { getStationsByCountryName } = useGlobeStore();
+  const getStationsByCountryName = useGlobeStore((state) => state.getStationsByCountryName)
   const dropdownRef = useRef<HTMLDivElement>(null);
   const { getToken } = useAuth()
   const [mounted, setMounted] = useState<boolean>(false);

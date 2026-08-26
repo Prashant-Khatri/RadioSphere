@@ -4,7 +4,10 @@ import SignInForm from "./SignInForm";
 import SignUpForm from "./SignUpForm";
 
 function AuthModal() {
-    const { closeAuthModal, mode, isOpen,setMode} = useAuthModalStore()
+    const closeAuthModal = useAuthModalStore((state) => state.closeAuthModal)
+    const mode = useAuthModalStore((state) => state.mode)
+    const isOpen = useAuthModalStore((state) => state.isOpen)
+    const setMode = useAuthModalStore((state) => state.setMode)
     if (!isOpen) return null
     return (
         <div className="fixed inset-0 z-100 flex items-center justify-center bg-black/70 backdrop-blur-sm p-4">
@@ -34,9 +37,9 @@ function AuthModal() {
                 </div>
 
                 {mode === 'signin' ? (
-                    <SignInForm/>
+                    <SignInForm />
                 ) : (
-                    <SignUpForm/>
+                    <SignUpForm />
                 )}
             </div>
         </div>

@@ -9,13 +9,13 @@ import React, { useState } from "react";
 
 function ChatInputBar() {
     const [message, setMessage] = useState<string>("");
-    const { currentStation } = usePlayerStore();
+    const currentStation = usePlayerStore((state) => state.currentStation)
     if (!currentStation) return null;
-    const { isChatLoading } = useChatStore();
+    const isChatLoading = useChatStore((state) => state.isChatLoading)
     const { user, isSignedIn } = useUser();
     const stationId = currentStation?._id;
     const { sendMessage } = useStationSocket(stationId);
-    const {openAuthModal}=useAuthModalStore()
+    const openAuthModal = useAuthModalStore((state) => state.openAuthModal)
     const handleSend = () => {
         if (!message.trim() || !user || !sendMessage) return;
         sendMessage({ message: message.trim() });
