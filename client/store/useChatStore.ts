@@ -7,7 +7,7 @@ export interface ChatMessage {
     avatarUrl?: string;
     timestamp: string;
     userId: string;
-    message : string
+    message: string
 }
 
 interface ChatStoreInterface {
@@ -29,9 +29,14 @@ export const useChatStore = create<ChatStoreInterface>((set, get) => ({
     setListenerCount: (count: number) => set({ listenerCount: count }),
     clearChat: () => set({ messages: [], listenerCount: 0 }),
     addMessage: (message: ChatMessage) =>
-        set((state) => ({
-            messages: [...state.messages, message],
-        })),
+        set((state) => {
+            if (state.messages.some((m) => m.id === message.id)) {
+                return state;
+            }
+            return {
+                messages: [...state.messages, message],
+            };
+        }),
     setIsChatLoading: (flag: boolean) => set({ isChatLoading: flag })
 }))
 

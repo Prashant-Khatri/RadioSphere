@@ -6,6 +6,8 @@ import SideBar from "@/components/SideBar";
 import ChatFeed from "@/components/ChatFeed";
 import Navbar from "@/components/Navbar";
 import { MessageSquare, Radio, X } from "lucide-react";
+import { useAiContextStore } from "@/store/useAiContextStore";
+import AIContextButton from "@/components/AIContextButton";
 
 export default function Home() {
   const stations = useGlobeStore((state) => state.stations)
@@ -16,6 +18,7 @@ export default function Home() {
   const setIsMobileSidebarOpen = useGlobeStore((state) => state.setIsMobileSidebarOpen)
   const setIsChatMinimized = useGlobeStore((state) => state.setIsChatMinimized)
   const currentStation = usePlayerStore((state) => state.currentStation)
+  const showAIContextButton = useAiContextStore((state) => state.showAIContextButton)
   const isLoading = usePlayerStore((state) => state.isLoading)
   const error = usePlayerStore((state) => state.error)
   const isChatVisible = Boolean(currentStation && !isLoading && !error)
@@ -31,15 +34,15 @@ export default function Home() {
               <GlobePicker />
               {isChatVisible && (
                 <div
-                  className={`hidden lg:flex flex-col absolute left-4 top-4 z-20 bg-slate-950/90 backdrop-blur-md border border-slate-800/80 rounded-2xl overflow-hidden shadow-2xl transition-all duration-300 ease-in-out ${isChatMinimized
-                    ? "w-11 h-11 border-none bg-transparent shadow-none"
-                    : "w-[340px] h-[460px] max-h-[calc(100vh-180px)]"
+                  className={`hidden xl:flex flex-col absolute left-4 top-4 z-40 bg-slate-950/90 backdrop-blur-md border border-slate-800/80 rounded-2xl overflow-hidden shadow-2xl transition-all duration-300 ease-in-out ${isChatMinimized
+                      ? "w-11 h-11 border-none bg-transparent shadow-none"
+                      : "w-[340px] h-[460px] max-h-[calc(100vh-180px)]"
                     }`}
                 >
                   <div
                     className={`flex items-center justify-between shrink-0 ${isChatMinimized
-                      ? "p-0 bg-transparent border-none"
-                      : "px-3.5 py-2.5 bg-slate-950/90 border-b border-slate-800/80"
+                        ? "p-0 bg-transparent border-none"
+                        : "px-3.5 py-2.5 bg-slate-950/90 border-b border-slate-800/80"
                       }`}
                   >
                     {!isChatMinimized && (
@@ -51,8 +54,8 @@ export default function Home() {
                     <button
                       onClick={() => setIsChatMinimized(!isChatMinimized)}
                       className={`pointer-events-auto transition-all active:scale-95 flex items-center justify-center ${isChatMinimized
-                        ? "w-11 h-11 bg-sky-500 hover:bg-sky-400 text-slate-950 rounded-xl shadow-2xl"
-                        : "p-1 rounded-lg text-slate-400 hover:text-white hover:bg-slate-800"
+                          ? "w-11 h-11 bg-sky-500 hover:bg-sky-400 text-slate-950 rounded-xl shadow-2xl"
+                          : "p-1 rounded-lg text-slate-400 hover:text-white hover:bg-slate-800"
                         }`}
                       title={isChatMinimized ? "Expand Chat" : "Minimize Chat"}
                     >
@@ -70,14 +73,22 @@ export default function Home() {
                   )}
                 </div>
               )}
+
+              {showAIContextButton && currentStation && currentStation.url && (
+                <div className="hidden xl:block absolute left-4 bottom-24 z-30 pointer-events-auto">
+                  <AIContextButton stationUrl={currentStation.url} />
+                </div>
+              )}
             </div>
           </section>
+
           <aside className="hidden xl:flex xl:col-span-3 h-full w-full bg-slate-900/60 border border-slate-800/80 rounded-2xl p-4 overflow-hidden shadow-2xl backdrop-blur-md flex-col">
             <SideBar />
           </aside>
         </div>
       </div>
-      <div className="xl:hidden fixed bottom-20 left-4 right-4 flex justify-between items-center z-30 pointer-events-none">
+
+      <div className="xl:hidden fixed bottom-20 left-4 right-4 flex justify-between items-center gap-2 z-30 pointer-events-none">
         {isChatVisible ? (
           <button
             onClick={() => {
@@ -92,20 +103,30 @@ export default function Home() {
         ) : (
           <div />
         )}
+
+        {showAIContextButton && currentStation && currentStation.url && (
+          <div className="pointer-events-auto">
+            <AIContextButton stationUrl={currentStation.url} />
+          </div>
+        )}
+
         <button
           onClick={() => {
             setIsMobileSidebarOpen(true);
             setIsMobileChatOpen(false);
           }}
-          className="pointer-events-auto bg-slate-800 hover:bg-slate-700 text-slate-100 border border-slate-700 font-semibold px-4 py-2.5 rounded-full shadow-2xl flex items-center gap-2 text-sm transition-transform active:scale-95 ml-auto"
+          className="pointer-events-auto bg-slate-800 hover:bg-slate-700 text-slate-100 border border-slate-700 font-semibold px-4 py-2.5 rounded-full shadow-2xl flex items-center gap-2 text-sm transition-transform active:scale-95"
         >
           <Radio size={18} className="text-sky-400" />
           <span>Stations ({stations.length})</span>
         </button>
       </div>
+
       {isChatVisible && (
         <div
-          className={`xl:hidden fixed inset-0 z-50 bg-slate-950/80 backdrop-blur-sm transition-opacity duration-300 ${isMobileChatOpen ? "opacity-100 pointer-events-auto" : "opacity-0 pointer-events-none"
+          className={`xl:hidden fixed inset-0 z-50 bg-slate-950/80 backdrop-blur-sm transition-opacity duration-300 ${isMobileChatOpen
+              ? "opacity-100 pointer-events-auto"
+              : "opacity-0 pointer-events-none"
             }`}
           onClick={() => setIsMobileChatOpen(false)}
         >
@@ -131,8 +152,11 @@ export default function Home() {
           </div>
         </div>
       )}
+
       <div
-        className={`xl:hidden fixed inset-0 z-50 bg-slate-950/80 backdrop-blur-sm transition-opacity duration-300 ${isMobileSidebarOpen ? "opacity-100 pointer-events-auto" : "opacity-0 pointer-events-none"
+        className={`xl:hidden fixed inset-0 z-50 bg-slate-950/80 backdrop-blur-sm transition-opacity duration-300 ${isMobileSidebarOpen
+            ? "opacity-100 pointer-events-auto"
+            : "opacity-0 pointer-events-none"
           }`}
         onClick={() => setIsMobileSidebarOpen(false)}
       >

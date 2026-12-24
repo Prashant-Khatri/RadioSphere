@@ -6,13 +6,17 @@ import stationRoutes from './routes/stations.routes.js'
 import messagesRoutes from './routes/messages.routes.js'
 import favoritesRoutes from './routes/favorites.routes.js'
 import historyRoutes from './routes/history.routes.js'
+import aicontextRoutes from './routes/aicontext.routes.js'
+
 import { clerkMiddleware } from '@clerk/express'
 
 const FRONTEND_URL=process.env.FRONTEND_URL!
 const PORT=process.env.PORT!
 
 app.use(express.json())
-app.use(clerkMiddleware())
+app.use(clerkMiddleware({
+    clockSkewInMs: 10_000
+}))
 app.use(cors({
     origin : [FRONTEND_URL],
     methods : ['GET','POST','DELETE'],
@@ -25,6 +29,7 @@ app.use('/api/v1/stations',stationRoutes)
 app.use('/api/v1/messages',messagesRoutes)
 app.use('/api/v1/favorites',favoritesRoutes)
 app.use('/api/v1/history',historyRoutes)
+app.use('/api/v1/aicontext',aicontextRoutes)
 app.get('/health', (req, res) => {
   res.status(200).send('OK')
 })

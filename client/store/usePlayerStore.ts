@@ -36,14 +36,14 @@ export const usePlayerStore = create<PlayerStoreInterface>()(
                 const { pinPoints, setPinPoints } = useGlobeStore.getState()
                 const { currentStation, isPlaying } = get()
                 if (currentStation?._id === station._id) {
-                    set({ isPlaying: !isPlaying })
+                    set({ isPlaying: !isPlaying})
                     return
                 }
                 set({
                     currentStation: station,
                     isPlaying: true,
                     isLoading: true,
-                    error: null
+                    error: null,
                 })
                 if (pinPoints.length < 2) {
                     setPinPoints([])

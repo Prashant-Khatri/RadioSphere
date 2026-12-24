@@ -12,6 +12,7 @@ function SideBar() {
     const currentCountry = useGlobeStore((state) => state.currentCountry)
     const clearHistory = useGlobeStore((state) => state.clearHistory)
     const isStationsLoading = useGlobeStore((state) => state.isStationsLoading)
+    const validStations = stations.filter((station) => Boolean(station?._id));
     const runAfterAuth = useAuthModalStore((state) => state.runAfterAuth)
     const { getToken, isSignedIn } = useAuth()
     const handleClearHistory = async () => {
@@ -37,7 +38,7 @@ function SideBar() {
 
                         <div className="flex items-center gap-2.5 shrink-0">
                             <span className="text-xs font-mono text-sky-400 font-semibold">
-                                {pagination ? pagination.totalStations : stations.length}
+                                {pagination ? pagination.totalStations : validStations.length}
                                 <span className="text-slate-400 font-normal ml-1">found</span>
                             </span>
 
@@ -52,8 +53,8 @@ function SideBar() {
                         </div>
                     </div>
                     <div className="flex-1 min-h-0 overflow-y-auto pr-1 space-y-2 custom-scrollbar">
-                        {stations.length > 0 ? (
-                            stations.map((station) => (
+                        {validStations.length > 0 ? (
+                            validStations.map((station) => (
                                 <StationCard key={station._id} station={station} />
                             ))
                         ) : (
