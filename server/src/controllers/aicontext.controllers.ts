@@ -61,13 +61,18 @@ export const startRecording = async (req: Request, res: Response) => {
             cleanupSession(userId);
         }
         const ffmpegPath = ffmpegStatic as unknown as string;
+        console.log(`[FFmpeg start] user=${userId}, url=${stationUrl}`);
+
         const ffmpeg = spawn(ffmpegPath, [
+            "-user_agent", "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36",
+            "-rw_timeout", "10000000", 
             "-reconnect", "1",
             "-reconnect_streamed", "1",
             "-reconnect_delay_max", "5",
+            "-loglevel", "warning",    
             "-i", stationUrl,
             "-t", "100",
-            "-vn",         
+            "-vn",
             "-ac", "1",
             "-b:a", "64k",
             "-f", "mp3",

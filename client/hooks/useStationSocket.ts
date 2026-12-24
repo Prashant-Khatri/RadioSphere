@@ -16,7 +16,7 @@ export const useStationSocket = (stationId: string | null) => {
         const fetchChatHistory = async () => {
             setIsChatLoading(true);
             try {
-                const BACKEND_URL = "http://localhost:5000";
+                const BACKEND_URL = process.env.NEXT_PUBLIC_BACKEND_URL;
                 const res = await axios.get(`${BACKEND_URL}/api/v1/messages/${stationId}`);
                 setMessages(res.data.messages || []);
             } catch (error) {
